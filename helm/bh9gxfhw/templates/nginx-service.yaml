@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.nginx.name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: {{ .Values.nginx.name }}
+spec:
+  type: {{ .Values.nginx.service.type }}
+  selector:
+    app: {{ .Values.nginx.name }}
+  ports:
+    - protocol: TCP
+      port: {{ .Values.nginx.service.port }}
+      targetPort: {{ .Values.nginx.service.port }}
+      nodePort: {{ .Values.nginx.service.nodePort }}

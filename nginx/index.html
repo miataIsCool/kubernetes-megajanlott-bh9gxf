@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kubernetes Homework - Two-Tier Web App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background: #f5f7fa;
+      color: #1f2937;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.6rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+      align-items: center;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    input[type="number"] {
+      width: 70px;
+      padding: 8px;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    pre {
+      background: #111827;
+      color: #f9fafb;
+      padding: 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+      min-height: 80px;
+    }
+    .links {
+      margin-top: 16px;
+      font-size: 0.9rem;
+    }
+    .links a {
+      margin-right: 14px;
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Kubernetes Homework - Two-Tier Web Application</h1>
+    <p>Nginx Frontend + Python Flask Backend (Namespace: bh9gxf)</p>
+
+    <div class="controls">
+      <button onclick="callApi('/api/message')">Get Message</button>
+      <button onclick="callApi('/api/info')">Get Backend Info</button>
+      <button onclick="callCompute()">Run Compute</button>
+      <label for="seconds">Seconds:</label>
+      <input id="seconds" type="number" min="1" max="15" value="3">
+      <button onclick="callApi('/health')">Health Check</button>
+    </div>
+
+    <pre id="output">Click a button above to call the Python backend.</pre>
+
+    <div class="links">
+      Direct links:
+      <a href="/api/message" target="_blank">/api/message</a>
+      <a href="/api/info" target="_blank">/api/info</a>
+      <a href="/api/compute?seconds=3" target="_blank">/api/compute?seconds=3</a>
+      <a href="/health" target="_blank">/health</a>
+    </div>
+  </div>
+
+  <script>
+    async function callApi(path) {
+      const output = document.getElementById('output');
+      output.textContent = 'Loading ' + path + ' ...';
+      try {
+        const response = await fetch(path);
+        const data = await response.json();
+        output.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        output.textContent = 'Request failed: ' + err;
+      }
+    }
+
+    function callCompute() {
+      const sec = document.getElementById('seconds').value || 3;
+      callApi('/api/compute?seconds=' + encodeURIComponent(sec));
+    }
+  </script>
+</body>
+</html>

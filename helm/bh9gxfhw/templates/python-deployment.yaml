@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.pythonBackend.name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: {{ .Values.pythonBackend.name }}
+spec:
+  replicas: {{ .Values.pythonBackend.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Values.pythonBackend.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.pythonBackend.name }}
+    spec:
+      containers:
+        - name: python-backend
+          image: "{{ .Values.pythonBackend.image.repository }}:{{ .Values.pythonBackend.image.tag }}"
+          imagePullPolicy: {{ .Values.pythonBackend.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.pythonBackend.service.port }}
+          env:
+            - name: APP_MODE
+              value: "server"
+            - name: PORT
+              value: "{{ .Values.pythonBackend.service.port }}"
+            - name: APP_VERSION
+              value: "{{ .Values.pythonBackend.image.tag }}"
+          resources:
+            requests:
+              cpu: {{ .Values.pythonBackend.resources.requests.cpu }}
+              memory: {{ .Values.pythonBackend.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.pythonBackend.resources.limits.cpu }}
+              memory: {{ .Values.pythonBackend.resources.limits.memory }}
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.pythonBackend.service.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.pythonBackend.service.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
