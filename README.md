@@ -306,7 +306,7 @@ curl -s \[http://10.254.0.88:31487/health](http://10.254.0.88:31487/health)
 
 
 
-!\[Functional curl tests](screenshots/curl-tests.png)
+![Functional curl tests](screenshots/curl-tests.png)
 
 
 
@@ -340,9 +340,9 @@ Workload levels were controlled by updating `k8s/load-generator-configmap.yaml` 
 
 
 
-!\[HPA Scale Up](screenshots/hpa-scaleup.png)
+![HPA Scale Up](screenshots/hpa-scaleup.png)
 
-!\[HPA Scale Down](screenshots/hpa-scaledown.png)
+![HPA Scale Down](screenshots/hpa-scaledown.png)
 
 
 
@@ -402,7 +402,7 @@ kubectl get pods -n bh9gxf -w
 
 
 
-!\[Fault tolerance pod deletion](screenshots/pod-deletion.png)
+![Fault tolerance pod deletion](screenshots/pod-deletion.png)
 
 
 
@@ -474,7 +474,7 @@ Verified during the HPA experiments by updating `load-generator-config` across L
 
 
 
-!\[Nginx and Python v2.0 updates](screenshots/updates-v2.png)
+![Nginx and Python v2.0 updates](screenshots/updates-v2.png)
 
 
 
@@ -538,7 +538,7 @@ helm history bh9gxfhw -n bh9gxf
 
 
 
-!\[Helm deployment and lifecycle](screenshots/helm-lifecycle.png)
+![Helm deployment and lifecycle](screenshots/helm-lifecycle.png)
 
 
 
